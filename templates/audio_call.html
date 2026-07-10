@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Audio Call{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gradient-to-br from-slate-50 via-white to-amber-50 px-4 py-10">
+    <div class="mx-auto max-w-2xl">
+        <div class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl">
+            <div class="bg-gradient-to-r from-brand-navy via-slate-900 to-brand-navy px-6 py-8 text-white">
+                <div class="flex items-center gap-4">
+                    <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-gold to-amber-500 shadow-lg">
+                        <svg class="h-8 w-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-sm uppercase tracking-[0.24em] text-amber-200">Audio Consultation</p>
+                        <h1 class="mt-1 text-3xl font-serif">Start Audio Call</h1>
+                        <p class="mt-2 text-slate-300">Your consultation phone number is shown below.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 md:p-8">
+                {% if phone and phone != "Not available" %}
+                <div class="rounded-2xl border border-amber-200 bg-amber-50 p-5">
+                    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-amber-700">Saved Phone Number</p>
+                    <div class="mt-4 rounded-2xl border border-amber-200 bg-white px-4 py-4">
+                        <p class="break-all text-2xl font-semibold tracking-wide text-slate-900 md:text-3xl">{{ phone }}</p>
+                    </div>
+
+                    <div class="mt-5 grid gap-3">
+                        <a href="tel:{{ phone }}" class="w-full rounded-xl bg-gradient-to-r from-green-500 to-emerald-600 px-5 py-3 text-center font-semibold text-white shadow-lg shadow-green-500/25 transition-all hover:from-green-600 hover:to-emerald-700">
+                            Call Now
+                        </a>
+                        <button type="button" id="copy-phone" class="w-full rounded-xl border border-slate-300 bg-white px-5 py-3 font-semibold text-slate-800 transition-all hover:bg-slate-50">
+                            Copy Number
+                        </button>
+                    </div>
+
+                    <p class="mt-4 text-sm text-slate-600">
+                        If your browser does not open a calling app, copy the number and place the call from your phone.
+                    </p>
+                </div>
+                {% else %}
+                <div class="rounded-2xl border border-red-200 bg-red-50 p-5">
+                    <p class="text-lg font-semibold text-red-700">Phone number not available</p>
+                    <p class="mt-2 text-sm text-slate-600">This consultation does not have a phone number saved yet, so the call cannot be started from here.</p>
+                </div>
+                {% endif %}
+
+                <div class="mt-6">
+                    <button type="button" onclick="history.back()" class="rounded-xl bg-slate-900 px-5 py-3 text-center font-semibold text-white transition-all hover:bg-slate-800">
+                        Go Back
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const copyButton = document.getElementById("copy-phone");
+    if (!copyButton) return;
+
+    copyButton.addEventListener("click", async function () {
+        const phone = {{ phone|tojson }};
+        try {
+            await navigator.clipboard.writeText(phone);
+            copyButton.textContent = "Number Copied";
+        } catch (error) {
+            copyButton.textContent = "Copy Failed";
+        }
+    });
+});
+</script>
+{% endblock %}
