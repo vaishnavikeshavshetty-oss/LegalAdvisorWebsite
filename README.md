@@ -416,15 +416,6 @@ This project provides practical experience in:
 - Background task scheduling.
 - Responsive web interface development.
 
----
-
-## 👨‍💻 Author
-
-**Ved**
-
-GitHub: [ved-26](https://github.com/ved-26)
-
-Project Repository: [LegalAdvisorWebsite](https://github.com/ved-26/LegalAdvisorWebsite)
 
 ---
 
